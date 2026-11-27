@@ -1,7 +1,8 @@
 import type { Branch } from "./tree.ts";
 import { script } from "./script.ts";
 import { relate } from "./relation.ts";
-import { execute, type Host } from "./operation.ts";
+import { execute } from "./operation.ts";
+import { type Host } from "./host.ts";
 import { rootOperations } from "./util.ts";
 
 /**

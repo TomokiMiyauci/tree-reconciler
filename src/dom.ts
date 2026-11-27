@@ -1,5 +1,5 @@
 import type { Branch } from "./tree.ts";
-import type { Host } from "./operation.ts";
+import type { Host } from "./host.ts";
 import type { Anchor } from "./script.ts";
 
 export interface DomMeta {
@@ -22,7 +22,7 @@ export class DOMHost implements Host {
     this.#metas = metas;
   }
 
-  adopt(prev: Branch, next: Branch): void {
+  match(prev: Branch, next: Branch): void {
     const node = this.#resolve(prev);
 
     this.#bindings.set(next, node);

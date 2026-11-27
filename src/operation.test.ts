@@ -1,9 +1,10 @@
 import { describe, it, expect } from "bun:test";
 import fc from "fast-check";
-import { relate, type Counterparts } from "../src/relation.ts";
+import { relate, type Counterparts } from "./relation.ts";
 import { rootOperations } from "./util.ts";
 import { script, scriptRoot } from "./script.ts";
-import { execute, type Host } from "../src/operation.ts";
+import { execute } from "./operation.ts";
+import { type Host } from "./host.ts";
 import {
   n,
   label,
@@ -69,7 +70,7 @@ describe("execute (Host への変換)", () => {
   function recordingHost() {
     const calls: string[] = [];
     const host: Host = {
-      adopt: (prev, next) => calls.push(`adopt ${label(prev)}>${label(next)}`),
+      match: (prev, next) => calls.push(`adopt ${label(prev)}>${label(next)}`),
       create: (vnode, at) =>
         calls.push(
           `create ${label(vnode)} in ${at.parent ? label(at.parent) : "container"}`,
