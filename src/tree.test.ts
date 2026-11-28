@@ -9,6 +9,8 @@ describe("Branch", () => {
 
       expect(branch.key).toBe("parent");
       expect(branch.children).toEqual([child]);
+      expect(branch.parent).toEqual(null);
+      expect(child.parent).toEqual(branch);
     });
 
     it("creates a branch without children by default", () => {
