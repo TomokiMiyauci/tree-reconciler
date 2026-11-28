@@ -158,65 +158,22 @@ describe("Reconciler", () => {
     ]);
   });
 
-  test("does nothing for an initially empty tree", () => {
-    const { host, calls } = createHost();
-    const reconciler = new Reconciler(host);
-
-    reconciler.update(null);
-
-    expect(calls).toEqual([]);
-  });
-
-  test("removes the current root", () => {
-    const { host, calls } = createHost();
-    const reconciler = new Reconciler(host);
-    const a = branch("A");
-
-    reconciler.update(a);
-    calls.length = 0;
-
-    reconciler.update(null);
-
-    expect(calls).toEqual([{ kind: "remove", node: a }]);
-  });
-
-  test("creates a new root after clearing", () => {
-    const { host, calls } = createHost();
-    const reconciler = new Reconciler(host);
-    const a = branch("A");
-    const b = branch("B");
-
-    reconciler.update(a);
-    reconciler.update(null);
-    calls.length = 0;
-
-    reconciler.update(b);
-
-    expect(calls).toEqual([
-      {
-        kind: "create",
-        node: b,
-        at: { parent: null, before: null },
-      },
-    ]);
-  });
-
   test("replaces an unmatched root", () => {
     const { host, calls } = createHost();
     const reconciler = new Reconciler(host);
-    const a = branch("A");
-    const b = branch("B");
+    const prev = branch("A");
+    const next = branch("B");
 
-    reconciler.update(a);
+    reconciler.update(prev);
     calls.length = 0;
 
-    reconciler.update(b);
+    reconciler.update(next);
 
     expect(calls).toEqual([
-      { kind: "remove", node: a },
+      { kind: "remove", node: prev },
       {
         kind: "create",
-        node: b,
+        node: next,
         at: { parent: null, before: null },
       },
     ]);
@@ -236,6 +193,63 @@ describe("Reconciler", () => {
     expect(calls).toEqual([{ kind: "adopt", prev, next }]);
   });
 
+  test("clears the current root", () => {
+    const { host, calls } = createHost();
+    const reconciler = new Reconciler(host);
+    const a = branch("A");
+
+    reconciler.update(a);
+    calls.length = 0;
+
+    reconciler.clear();
+
+    expect(calls).toEqual([{ kind: "remove", node: a }]);
+  });
+
+  test("does nothing when already clear", () => {
+    const { host, calls } = createHost();
+    const reconciler = new Reconciler(host);
+
+    reconciler.clear();
+
+    expect(calls).toEqual([]);
+  });
+
+  test("can update after clearing", () => {
+    const { host, calls } = createHost();
+    const reconciler = new Reconciler(host);
+    const a = branch("A");
+    const b = branch("B");
+
+    reconciler.update(a);
+    reconciler.clear();
+    calls.length = 0;
+
+    reconciler.update(b);
+
+    expect(calls).toEqual([
+      {
+        kind: "create",
+        node: b,
+        at: { parent: null, before: null },
+      },
+    ]);
+  });
+
+  test("can clear repeatedly", () => {
+    const { host, calls } = createHost();
+    const reconciler = new Reconciler(host);
+    const a = branch("A");
+
+    reconciler.update(a);
+    reconciler.clear();
+    calls.length = 0;
+
+    reconciler.clear();
+
+    expect(calls).toEqual([]);
+  });
+
   test("uses the immediately previous tree for subsequent updates", () => {
     const { host, calls } = createHost();
     const reconciler = new Reconciler(host);
@@ -250,10 +264,6 @@ describe("Reconciler", () => {
 
     reconciler.update(c);
 
-    expect(calls).toContainEqual({
-      kind: "adopt",
-      prev: b,
-      next: c,
-    });
+    expect(calls).toEqual([{ kind: "adopt", prev: b, next: c }]);
   });
 });

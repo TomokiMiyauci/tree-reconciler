@@ -28,12 +28,12 @@ export class Reconciler {
    * Corresponding branches are reused where possible, preserving
    * their associated host nodes.
    *
-   * @param next The desired tree, or `null` to clear the current tree.
+   * @param next The desired tree.
    */
-  update(next: Branch | null): void {
+  update(next: Branch): void {
     const prev = this.#current;
 
-    if (prev && next) {
+    if (prev) {
       const matching = relate(prev, next);
       const operations = script(matching, prev, next);
 
@@ -43,6 +43,21 @@ export class Reconciler {
 
       execute(this.#host, null, operations);
     }
+
+    this.#current = next;
+  }
+
+  /**
+   * Clears the host structure and resets the reconciler.
+   *
+   * Has no effect if the host is already empty.
+   */
+  clear(): void {
+    const next = null;
+    const prev = this.#current;
+    const operations = rootOperations({ prev, next });
+
+    execute(this.#host, null, operations);
 
     this.#current = next;
   }
