@@ -40,9 +40,9 @@ export class Branch {
     const seen = new Set<Branch>();
 
     for (const child of children) {
-      if (seen.has(child) || child.#parent) {
-        throw new Error("Branch must belong to exactly one parent");
-      }
+      if (seen.has(child))
+        throw new Error("Branch appears more than once in children");
+      if (child.parent) throw new Error("Branch already belongs to a parent");
 
       seen.add(child);
     }

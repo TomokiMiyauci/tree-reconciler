@@ -34,7 +34,7 @@ describe("Branch", () => {
       const child = Branch.of("child");
 
       expect(() => Branch.of("parent", [child, child])).toThrow(
-        "Branch must belong to exactly one parent",
+        "Branch appears more than once in children",
       );
     });
 
@@ -43,7 +43,7 @@ describe("Branch", () => {
       Branch.of("first-parent", [child]);
 
       expect(() => Branch.of("second-parent", [child])).toThrow(
-        "Branch must belong to exactly one parent",
+        "Branch already belongs to a parent",
       );
     });
 
