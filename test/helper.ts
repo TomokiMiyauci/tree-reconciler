@@ -83,7 +83,7 @@ export function fakeHost(observer: FakeHostObserver = {}) {
   };
 
   const host: Host = {
-    match(prev, next) {
+    adopt(prev, next) {
       const node = resolve(prev);
       bindings.set(next, node);
       if (next !== prev) observer.matched?.(prev, next, node);

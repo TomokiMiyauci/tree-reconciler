@@ -8,7 +8,7 @@ export function execute(
   ops: readonly StructOp[],
 ): void {
   if (counterparts) {
-    for (const [next, prev] of counterparts) host.match(prev, next);
+    for (const [next, prev] of counterparts) host.adopt(prev, next);
   }
 
   for (const op of ops) {

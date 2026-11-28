@@ -22,7 +22,7 @@ export class DOMHost implements Host {
     this.#metas = metas;
   }
 
-  match(prev: Branch, next: Branch): void {
+  adopt(prev: Branch, next: Branch): void {
     const node = this.#resolve(prev);
 
     this.#bindings.set(next, node);

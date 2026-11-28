@@ -11,7 +11,7 @@ export interface Host {
    * @param prev The corresponding Branch in the Current Tree.
    * @param next The corresponding Branch in the Next Tree.
    */
-  match(prev: Branch, next: Branch): void;
+  adopt(prev: Branch, next: Branch): void;
 
   /**
    * Creates a host entity for a Branch in the Next Tree and inserts it

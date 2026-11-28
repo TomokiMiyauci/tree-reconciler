@@ -70,7 +70,7 @@ describe("execute (Host への変換)", () => {
   function recordingHost() {
     const calls: string[] = [];
     const host: Host = {
-      match: (prev, next) => calls.push(`adopt ${label(prev)}>${label(next)}`),
+      adopt: (prev, next) => calls.push(`adopt ${label(prev)}>${label(next)}`),
       create: (vnode, at) =>
         calls.push(
           `create ${label(vnode)} in ${at.parent ? label(at.parent) : "container"}`,
