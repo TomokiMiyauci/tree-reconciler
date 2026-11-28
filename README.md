@@ -2,6 +2,12 @@
 
 Host-agnostic tree reconciler that computes structural changes between two trees and expresses them as declarative plans and operations.
 
+## Install
+
+```bash
+npx jsr add @miyauci/tree-reconciler
+```
+
 ## Usage
 
 Create a `Reconciler` with a host implementation, then call `update` with the desired tree.
@@ -24,3 +30,7 @@ reconciler.update(another);
 ```
 
 In this example, the second update delegates the operations needed to reorder the children while preserving their identities.
+
+## License
+
+[MIT](LICENSE)
