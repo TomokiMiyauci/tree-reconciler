@@ -1,6 +1,6 @@
 # tree-reconciler
 
-Host-agnostic tree reconciler that computes structural changes between two trees and expresses them as declarative plans and operations.
+Reconcile tree structures while preserving node identity.
 
 ## Install
 
@@ -30,6 +30,11 @@ reconciler.update(another);
 ```
 
 In this example, the second update delegates the operations needed to reorder the children while preserving their identities.
+
+## Documentation
+
+- [Tree](./docs/tree.md)
+- [Reconciler](./docs/reconciler.md)
 
 ## License
 

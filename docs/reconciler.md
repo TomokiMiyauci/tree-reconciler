@@ -50,7 +50,7 @@ The Reconciler notifies the Host to remove the Node.
 
 ## Lifecycle
 
-The `Reconciler` retains the Current Tree between updates. Each call to `update()` provides a Next Tree to compare against it.
+The `Reconciler` retains the Current Tree between updates. Each call to `update` provides a Next Tree to compare against it.
 
 ```ts
 const reconciler = new Reconciler(host);
