@@ -8,6 +8,11 @@
     "noImplicitThis": true,
     "types": ["bun"],
     "noUnusedLocals": true,
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "strictBindCallApply": true,
+    "strictBuiltinIteratorReturn": true,
+    "strictFunctionTypes": true,
+    "strictNullChecks": true,
+    "strictPropertyInitialization": true
   }
 }

@@ -11,8 +11,14 @@ export class Branch {
   /** The child branches. */
   readonly children: readonly Branch[];
 
-  /** Whether this branch has already been adopted by a parent. */
-  #adopted = false;
+  #parent: Branch | null = null;
+
+  /**
+   * The parent branch, or `null` if this branch is a root.
+   */
+  get parent(): Branch | null {
+    return this.#parent;
+  }
 
   private constructor(key: string, children: readonly Branch[]) {
     this.key = key;
@@ -34,15 +40,17 @@ export class Branch {
     const seen = new Set<Branch>();
 
     for (const child of children) {
-      if (seen.has(child) || child.#adopted) {
-        throw new Error("Branch must belong to exactly one parent");
-      }
+      if (seen.has(child))
+        throw new Error("Branch appears more than once in children");
+      if (child.parent) throw new Error("Branch already belongs to a parent");
 
       seen.add(child);
     }
 
-    for (const child of children) child.#adopted = true;
+    const branch = new Branch(key, children);
 
-    return new Branch(key, children);
+    for (const child of children) child.#parent = branch;
+
+    return branch;
   }
 }

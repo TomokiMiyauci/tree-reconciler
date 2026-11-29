@@ -9,6 +9,8 @@ describe("Branch", () => {
 
       expect(branch.key).toBe("parent");
       expect(branch.children).toEqual([child]);
+      expect(branch.parent).toEqual(null);
+      expect(child.parent).toEqual(branch);
     });
 
     it("creates a branch without children by default", () => {
@@ -32,7 +34,7 @@ describe("Branch", () => {
       const child = Branch.of("child");
 
       expect(() => Branch.of("parent", [child, child])).toThrow(
-        "Branch must belong to exactly one parent",
+        "Branch appears more than once in children",
       );
     });
 
@@ -41,7 +43,7 @@ describe("Branch", () => {
       Branch.of("first-parent", [child]);
 
       expect(() => Branch.of("second-parent", [child])).toThrow(
-        "Branch must belong to exactly one parent",
+        "Branch already belongs to a parent",
       );
     });
 

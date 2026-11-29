@@ -5,12 +5,12 @@ import { plan, type ChildrenPlan } from "./plan.ts";
 /**
  * Identifies a position relative to a parent branch or at the tree root.
  */
-export type Anchor = {
+export interface Anchor {
   /** The parent branch, or `null` to identify the tree root. */
   readonly parent: Branch | null;
   /** The branch to insert before, or `null` to append among siblings. */
   readonly before: Branch | null;
-};
+}
 
 /**
  * Describes a structural operation on a tree.
@@ -23,12 +23,12 @@ export type StructOp =
 /**
  * Represents two roots without correspondence.
  */
-export type Pair = {
+export interface Pair {
   /** The root of the previous tree. */
   readonly prev: Branch;
   /** The root of the next tree. */
   readonly next: Branch;
-};
+}
 
 /**
  * Generates structural operations to transform the previous tree into the next tree.

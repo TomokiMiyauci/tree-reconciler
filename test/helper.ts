@@ -1,5 +1,5 @@
 import { Branch } from "../src/tree.ts";
-import type { Host } from "../src/operation.ts";
+import type { Host } from "../src/host.ts";
 import type { Anchor } from "../src/script.ts";
 
 export type V = Branch;
